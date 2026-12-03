@@ -33,7 +33,6 @@ scripts/
 | `npm run build` | 构建到 `dist/` |
 | `npm run check:links` | 查站内断链 |
 | `npm run typecheck` | `astro check` |
-| `npx wrangler pages deploy dist --project-name=keyan-blog` | 不想等推送时，手动发布 |
 
 ## 写文章
 

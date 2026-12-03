@@ -127,13 +127,17 @@ nginx 停时访问: 200      ← Pages 方案
 
 ### 自动发布
 
-本机留一个 systemd timer，每 2 分钟拉一次 `origin/master`，有新提交就构建、查断链、上传：
+第一版是 Direct Upload：本机用 `wrangler` 把 `dist/` 推上去，再配一个 systemd timer
+每 2 分钟拉一次 `origin/master`，有新提交就构建、查断链、上传。
 
-```bash
-git push          # 2 分钟后自动上线
-```
+能用，但本机成了构建链路上的一环——电脑关机、断网、`node_modules` 坏掉，都推不上去。
 
-不直接让 Cloudflare 构建，是因为 Pages 的 Git 集成需要额外授权，而 wrangler 上传更简单、更可控（构建失败时线上仍是旧版本）。
+后来换成 Pages 的 Git 集成：仓库连上之后，`git push` 由 Cloudflare 自己拉代码构建，
+本机彻底退出。构建命令设成 `npm run build && npm run check:links`，
+断链会让构建失败、线上保留旧版本，这个保证和原来一样。
+
+中间踩了个坑：Pages 项目创建出来是 Direct Upload 类型，它的 `source` 字段不允许改。
+只能新建一个 Git 源的项目，再把自定义域和 DNS 迁过去，旧的删掉。
 
 ## 顺手做的几件事
 
