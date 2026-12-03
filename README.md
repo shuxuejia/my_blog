@@ -54,8 +54,7 @@ frontmatter 加 `draft: true` 即不发布。
 git add -A && git commit -m "新文章：xxx" && git push
 ```
 
-推送后 GitHub Actions 调一次 Cloudflare Pages 的 deploy hook，Pages 拉代码构建，
-通常一两分钟上线。构建命令是 `npm run build && npm run check:links`，
+推送后 Cloudflare Pages 自己拉代码构建，通常一两分钟上线。构建命令是 `npm run build && npm run check:links`，
 **站内断链会让构建失败、不会上线**。
 
 回滚在 Cloudflare 后台 **Workers 和 Pages → keyan-blog → 部署** 里选旧版本。
