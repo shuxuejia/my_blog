@@ -5,6 +5,7 @@
  *   npm run new -- "文章标题"
  *   npm run new -- "文章标题" --slug custom-url
  *   npm run new -- "文章标题" --tags 读书,电影
+ *   npm run new -- "文章标题" --ai        # 标注 AI 协助撰写
  *
  * 生成到 src/content/posts/<今天的年份>/<slug>/index.md
  * slug 默认由标题生成（保留中文，URL 里是中文路径，和旧站一致）。
@@ -13,11 +14,11 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
-const flags = new Set(['--slug', '--tags', '--categories', '--description']);
+const flags = new Set(['--slug', '--tags', '--categories', '--description', '--ai']);
 const title = args.filter((a, i) => !flags.has(a) && !flags.has(args[i - 1] ?? ''))[0];
 
 if (!title) {
-	console.error('用法: npm run new -- "文章标题" [--slug url] [--tags a,b] [--categories a,b]');
+	console.error('用法: npm run new -- "文章标题" [--slug url] [--tags a,b] [--categories a,b] [--ai]');
 	process.exit(1);
 }
 
@@ -64,6 +65,7 @@ const lines = ['---', `title: ${JSON.stringify(title)}`, `date: ${iso}`, `slug: 
 if (description) lines.push(`description: ${JSON.stringify(description)}`);
 if (categories.length) lines.push(`categories: [${categories.map((c) => JSON.stringify(c)).join(', ')}]`);
 if (tags.length) lines.push(`tags: [${tags.map((t) => JSON.stringify(t)).join(', ')}]`);
+if (args.includes('--ai')) lines.push('aiAssisted: true');
 lines.push('---', '', '');
 
 mkdirSync(dir, { recursive: true });

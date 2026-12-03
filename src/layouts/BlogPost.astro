@@ -17,9 +17,11 @@ interface Props {
 	commentsKey?: string;
 	/** 特色图绝对路径，同时用于 og:image */
 	hero?: string;
+	/** 由 AI 协助撰写时在文章头部标注 */
+	aiAssisted?: boolean;
 }
 
-const { title, description = '', pubDate, updatedDate, tags = [], categories = [], commentsKey, hero } = Astro.props;
+const { title, description = '', pubDate, updatedDate, tags = [], categories = [], commentsKey, hero, aiAssisted = false } = Astro.props;
 ---
 
 <html lang="zh-CN">
@@ -81,6 +83,15 @@ const { title, description = '', pubDate, updatedDate, tags = [], categories = [
 				color: rgb(var(--gray-dark));
 				text-decoration: none;
 			}
+			.ai-note {
+				margin: 0.8em 0 0;
+				font-size: 0.8em;
+				color: rgb(var(--gray));
+			}
+			.ai-note strong {
+				font-weight: 600;
+				color: rgb(var(--gray-dark));
+			}
 		</style>
 	</head>
 
@@ -102,6 +113,11 @@ const { title, description = '', pubDate, updatedDate, tags = [], categories = [
 								{categories.map((c) => <li>{c}</li>)}
 								{tags.map((t) => <li>#{t}</li>)}
 							</ul>
+						)}
+						{aiAssisted && (
+							<p class="ai-note">
+								<strong>AI 协助撰写</strong>：本文由 AI 参与整理与写作，内容经作者审阅。
+							</p>
 						)}
 						<hr />
 					</div>

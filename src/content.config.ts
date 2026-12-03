@@ -21,6 +21,8 @@ const blog = defineCollection({
 		categories: z.array(z.string()).default([]),
 		tags: z.array(z.string()).default([]),
 		draft: z.boolean().default(false),
+		// 是否由 AI 协助撰写，前端在文章头部标注
+		aiAssisted: z.boolean().default(false),
 	}),
 });
 

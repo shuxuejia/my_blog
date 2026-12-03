@@ -5,6 +5,7 @@ slug: "blog-to-cloudflare-pages"
 description: "折腾了一整天：WordPress 备份转 Astro 静态站，从本机 nginx 换到 Cloudflare Pages，顺手加了评论、分页和全文搜索。记录踩过的坑和几个验证办法。"
 categories: ["技术学习"]
 tags: ["博客", "Astro", "Cloudflare"]
+aiAssisted: true
 ---
 
 这个博客最早是 WordPress 搭的，2024 年底搬过一次服务器，当时用 UpdraftPlus 备份恢复了事。但 WordPress 那套东西越用越不想维护：PHP 版本要跟着升，插件天天提示更新，主题十年没动过，最要命的是它得有个一直活着的服务器和数据库。

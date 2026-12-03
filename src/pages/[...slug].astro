@@ -50,6 +50,7 @@ const slug = entry.data.slug || entry.id;
 			categories={'categories' in entry.data ? entry.data.categories : []}
 			commentsKey={slug}
 			hero={'hero' in entry.data ? entry.data.hero : undefined}
+			aiAssisted={'aiAssisted' in entry.data ? entry.data.aiAssisted : false}
 		>
 			<Content />
 		</BlogPost>
