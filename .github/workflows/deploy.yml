@@ -1,0 +1,21 @@
+name: Deploy to Cloudflare Pages
+
+# 推送到 master 就调一次 Cloudflare Pages 的 deploy hook，
+# 由 Pages 侧拉代码、执行 `npm run build && npm run check:links`。
+# 构建在 Cloudflare 上进行，本机不参与。
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Pages deploy hook
+        run: |
+          # hook 只包含“触发一次构建”的能力，不含任何账号凭据；
+          # 拿不到仓库内容，也无法指定别的提交。
+          curl -fsS -X POST "$PAGES_DEPLOY_HOOK" -o /dev/null -w 'hook %{http_code}\n'
+        env:
+          PAGES_DEPLOY_HOOK: https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/5e2c783d-5cd7-4ccc-bf0d-2efbfb189f72
