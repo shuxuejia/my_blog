@@ -3,7 +3,7 @@ title: "x-ui配合宝塔看板来搭建科学上网"
 date: 2022-06-16
 slug: "x-ui配合宝塔看板来搭建科学上网"
 description: "之前的科学上网线路在mac的几个软件上一直配置有问题，今天索性把科学上网服务重新搭建一下。科学上网是我必须的一个服务，主要用来拿来看YouTube和同步一些服务。 重新安装vps服务器系统 登陆服务商的后台系统，重装系统，安装的还是centos 7，感觉这个系统对于很多脚本或者服"
-hero: "/wp-content/uploads/2022/06/image-18.png"
+hero: "/wp-content/uploads/2022/06/image-18.webp"
 categories: ["技术学习"]
 tags: ["科学上网"]
 ---
@@ -57,7 +57,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/vaxilu/x-ui/master/install.sh)
 
 提前准备好你的域名，cloudflare的global api key，设置好解析等
 
-![](/wp-content/uploads/2022/06/image-18-703x1024.png)
+![](/wp-content/uploads/2022/06/image-18-703x1024.webp)
 
 相关证书申请完毕之后，会在/root/cert/下得到几个文件，其中以域名.key结尾的是私钥，域名.cert结尾的是公钥，对应x-ui申请时需要的相关文件地址，当然你把文件下载下来，填写内容也可以
 

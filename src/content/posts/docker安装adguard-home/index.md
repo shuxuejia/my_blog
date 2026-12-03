@@ -3,7 +3,7 @@ title: "docker安装adguard-home"
 date: 2022-12-04
 slug: "docker安装adguard-home"
 description: "关于adguard-home是什么不做说明，只记录一些核心设置。很多设置是学习其他的一些人的，不一定是最优化的，请自己辨别。 docker-compose 设置文件 adguard大部分的设置使用默认即可，下面几个简单设置一下。 DNS设置 上游服务器 尽量使用加密的服务器，并行"
-hero: "/wp-content/uploads/2022/12/Pasted-image-20221204225425.png"
+hero: "/wp-content/uploads/2022/12/Pasted-image-20221204225425.webp"
 categories: ["nas"]
 tags: ["docker", "nas"]
 ---

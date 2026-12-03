@@ -71,6 +71,7 @@ import { SITE_LANGUAGE, SITE_TITLE } from '../../consts';
 		tags: string[];
 		categories: string[];
 		date: string;
+		body: string;
 	}
 
 	const input = document.getElementById('q') as HTMLInputElement;
@@ -86,6 +87,7 @@ import { SITE_LANGUAGE, SITE_TITLE } from '../../consts';
 			{ name: 'tags', weight: 2 },
 			{ name: 'categories', weight: 1.5 },
 			{ name: 'description', weight: 1 },
+			{ name: 'body', weight: 0.6 },
 		],
 		includeMatches: true,
 		threshold: 0.35,
@@ -119,6 +121,20 @@ import { SITE_LANGUAGE, SITE_TITLE } from '../../consts';
 		return out;
 	}
 
+	/** 正文命中处切出一段上下文，命中词加 <mark> */
+	function excerpt(text: string, indices: readonly [number, number][]): string {
+		if (!text) return '';
+		const first = indices[0][0];
+		const start = Math.max(0, first - 40);
+		const end = Math.min(text.length, start + 120);
+		const slice = text.slice(start, end);
+		// 把命中区间换算到切片坐标
+		const local = indices
+			.filter(([a]) => a >= start && a < end)
+			.map(([a, b]) => [a - start, Math.min(b - start, slice.length - 1)] as [number, number]);
+		return highlight(slice, local);
+	}
+
 	function render(query: string) {
 		if (!query.trim()) {
 			list.innerHTML = '';
@@ -130,9 +146,11 @@ import { SITE_LANGUAGE, SITE_TITLE } from '../../consts';
 		list.innerHTML = hits
 			.map(({ item, matches }) => {
 				const titleMatch = matches?.find((m) => m.key === 'title')?.indices as [number, number][] | undefined;
+				const bodyMatch = matches?.find((m) => m.key === 'body')?.indices as [number, number][] | undefined;
+				const snippet = bodyMatch?.length ? excerpt(item.body, bodyMatch) : '';
 				return `<li>
 					<a href="${item.url}">${highlight(item.title, titleMatch)}</a>
-					<div class="desc">${escapeHtml(item.description)}</div>
+					${snippet ? `<div class="desc">…${snippet}…</div>` : `<div class="desc">${escapeHtml(item.description)}</div>`}
 					<div class="meta">${item.date} · ${escapeHtml([...item.categories, ...item.tags.map((t) => '#' + t)].join(' '))}</div>
 				</li>`;
 			})

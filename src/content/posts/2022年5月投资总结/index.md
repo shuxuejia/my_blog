@@ -6,7 +6,7 @@ description: "上面是5月份投资的账单。 股市3月份经历了大跌，
 categories: ["理财投资"]
 ---
 
-![](/wp-content/uploads/2022/06/image-4-473x1024.png)
+![](/wp-content/uploads/2022/06/image-4-473x1024.webp)
 
 上面是5月份投资的账单。
 

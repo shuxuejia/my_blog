@@ -19,3 +19,7 @@
 /page/*           /blog/            301
 /author/keyan/*   /blog/            301
 /author/keyan/    /blog/            301
+
+# 关于我：旧 WordPress 页面 slug
+/sample-page/     /about/           301
+/sample-page      /about/           301

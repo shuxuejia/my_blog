@@ -19,6 +19,6 @@ tags: ["emby", "影音娱乐"]
 
 贴个效果图
 
-![](/wp-content/uploads/2022/04/image-1024x548.png)
+![](/wp-content/uploads/2022/04/image-1024x548.webp)
 
-![](/wp-content/uploads/2022/04/image-1-1024x576.png)
+![](/wp-content/uploads/2022/04/image-1-1024x576.webp)

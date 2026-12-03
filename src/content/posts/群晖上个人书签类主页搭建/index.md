@@ -3,7 +3,7 @@ title: "<strong>群晖上个人书签类主页搭建</strong>"
 date: 2023-01-16
 slug: "群晖上个人书签类主页搭建"
 description: "背景 当你自己搭建了多个服务，或者有多个网址需要经常访问的时候，这个需求就自然而然的产生了，大部分人还是希望有一个统一管理的地方。我们之前常见的可能是各类门户网站，例如好123。 我的诉求主要来自我群晖上搭建的多个服务需要内外网访问。 方案1 这个方法是我感觉最简单的一个，就是标"
-hero: "/wp-content/uploads/2023/01/Pasted-image-20230116225141.png"
+hero: "/wp-content/uploads/2023/01/Pasted-image-20230116225141.webp"
 categories: ["技术学习", "nas"]
 tags: ["docker", "群晖"]
 ---
@@ -20,7 +20,7 @@ tags: ["docker", "群晖"]
 
 效果图  
 
-![](/wp-content/uploads/2023/01/Pasted-image-20230116225141-1024x515.png)
+![](/wp-content/uploads/2023/01/Pasted-image-20230116225141-1024x515.webp)
 
 ## 方案2
 
@@ -70,6 +70,6 @@ services:
 
 效果图  
 
-![](/wp-content/uploads/2023/01/Pasted-image-20230116230423-1024x512.png)
+![](/wp-content/uploads/2023/01/Pasted-image-20230116230423-1024x512.webp)
 
 上面的三个方案我都实践过了，里面提到的相关产品都用过，现在用的比较多的是前两个。在公司或者外网环境下我用[Infinity](https://chrome.google.com/webstore/detail/infinity-new-tab/dbfmnekepjoapopniengjbcpnbljalfg)，在内容的环境下使用homarr，速度非常快。

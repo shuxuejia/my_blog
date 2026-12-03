@@ -13,11 +13,11 @@ tags: ["股票"]
 
 指数情况如下，创业板涨的最多，高达接近17%。
 
-![](/wp-content/uploads/2022/07/image-1-1024x306.png)
+![](/wp-content/uploads/2022/07/image-1-1024x306.webp)
 
 下面是7.1号收盘后的持仓。
 
-![](/wp-content/uploads/2022/07/image-1024x306.png)
+![](/wp-content/uploads/2022/07/image-1024x306.webp)
 
 目前主要持有半导体和电子仓位，上个月的猪肉股已经清仓，唐人神经历两个大跌，虽然后面又拉起来了，但要继续观察，超市中的猪肉是越来越贵了。
 

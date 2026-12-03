@@ -1,0 +1,138 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Page } from 'astro';
+import { SITE_DESCRIPTION, SITE_LANGUAGE, SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths({ paginate }: any) {
+	const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+	);
+	return paginate(posts, { pageSize: 20 });
+}
+
+const { page } = Astro.props as { page: Page<CollectionEntry<'blog'>> };
+
+// 按年份分组
+const byYear = new Map<number, CollectionEntry<'blog'>[]>();
+for (const post of page.data) {
+	const year = post.data.date.getFullYear();
+	const list = byYear.get(year) ?? [];
+	list.push(post);
+	byYear.set(year, list);
+}
+
+const base = '/blog';
+const href = (n: number) => (n === 1 ? `${base}/` : `${base}/${n}/`);
+---
+
+<!doctype html>
+<html lang={SITE_LANGUAGE}>
+	<head>
+		<BaseHead
+			title={page.currentPage === 1 ? `文章 · ${SITE_TITLE}` : `文章 第 ${page.currentPage} 页 · ${SITE_TITLE}`}
+			description={SITE_DESCRIPTION}
+		/>
+		{page.currentPage > 1 && <link rel="prev" href={href(page.currentPage - 1)} />}
+		{page.currentPage < page.lastPage && <link rel="next" href={href(page.currentPage + 1)} />}
+		<style>
+			h2.year {
+				margin-top: 2em;
+				font-size: 1.25em;
+				color: rgb(var(--gray));
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			ul.posts {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			ul.posts li {
+				display: flex;
+				gap: 1em;
+				align-items: baseline;
+				padding: 0.4em 0;
+			}
+			ul.posts li a {
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			ul.posts li a:hover {
+				color: rgb(var(--accent));
+			}
+			time {
+				color: rgb(var(--gray));
+				font-size: 0.85em;
+				white-space: nowrap;
+			}
+			nav.pager {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em;
+				justify-content: center;
+				margin: 3em 0 1em;
+			}
+			nav.pager a,
+			nav.pager span {
+				min-width: 2.2em;
+				padding: 0.4em 0.6em;
+				text-align: center;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 6px;
+				text-decoration: none;
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+			}
+			nav.pager a:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
+			nav.pager span[aria-current] {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: white;
+			}
+			nav.pager span.disabled {
+				opacity: 0.4;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>全部文章（{page.total}）</h1>
+			{page.currentPage > 1 && <p>{page.currentPage} / {page.lastPage}</p>}
+			{[...byYear.entries()].map(([year, list]) => (
+				<section>
+					<h2 class="year">{year}</h2>
+					<ul class="posts">
+						{list.map((post) => (
+							<li>
+								<time datetime={post.data.date.toISOString()}>
+									{post.data.date.toISOString().slice(5, 10)}
+								</time>
+								<a href={`/${post.data.slug}/`}>{post.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+			{page.lastPage > 1 && (
+				<nav class="pager" aria-label="分页">
+					{page.url.prev ? <a href={page.url.prev}>上一页</a> : <span class="disabled">上一页</span>}
+					{Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) =>
+						n === page.currentPage ? (
+							<span aria-current="page">{n}</span>
+						) : (
+							<a href={href(n)}>{n}</a>
+						),
+					)}
+					{page.url.next ? <a href={page.url.next}>下一页</a> : <span class="disabled">下一页</span>}
+				</nav>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>
