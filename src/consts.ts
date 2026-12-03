@@ -6,12 +6,11 @@ export const SITE_TITLE = siteData.title;
 export const SITE_DESCRIPTION = siteData.description;
 export const SITE_LANGUAGE = siteData.language || 'zh-CN';
 
-// giscus 评论配置，留空即关闭。
-// repo / repoId 已填好；categoryId 需要在安装 giscus App 后从 giscus.app 取到再填。
-// 三项齐全才会渲染，缺 categoryId 时页面不显示评论区，也不会报错。
+// giscus 评论：基于 GitHub Discussions，免费、无数据库。
+// 三项齐全才渲染；任何一项为空则整块评论不输出，构建不会报错。
 export const GISCUS = {
 	repo: 'shuxuejia/my_blog',
 	repoId: 'R_kgDOWE-4nA',
 	category: 'Announcements',
-	categoryId: '',
+	categoryId: 'DIC_kwDOWE-4nM4DMjOz',
 };
