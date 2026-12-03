@@ -1,0 +1,77 @@
+---
+/**
+ * 早期评论，构建时静态渲染。
+ * 新评论由 giscus 负责，两者互不干扰。
+ */
+import commentsData from '../data/comments.json';
+
+interface Props {
+	postKey: string;
+}
+
+const { postKey } = Astro.props;
+const comments = (commentsData as Record<string, { author: string; date: string; content: string }[]>)[postKey] ?? [];
+---
+
+{
+	comments.length > 0 && (
+		<section class="archived-comments">
+			<h2>历史评论（{comments.length}）</h2>
+			<p class="note">以下评论来自旧站，已固定存档。</p>
+			<ol>
+				{comments.map((c) => (
+					<li>
+						<div class="head">
+							<strong>{c.author || '匿名'}</strong>
+							{c.date && <time>{c.date}</time>}
+						</div>
+						<div class="body" set:html={c.content.replace(/\n/g, '<br />')} />
+					</li>
+				))}
+			</ol>
+		</section>
+	)
+}
+
+<style>
+	.archived-comments {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: 3em auto 0;
+		padding-top: 1em;
+		border-top: 1px solid rgb(var(--gray-light));
+	}
+	h2 {
+		font-size: 1.25em;
+		margin-bottom: 0.3em;
+	}
+	.note {
+		color: rgb(var(--gray));
+		font-size: 0.85em;
+	}
+	ol {
+		list-style: none;
+		margin: 1em 0 0;
+		padding: 0;
+	}
+	li {
+		margin-bottom: 1.5em;
+		padding: 1em;
+		background: rgba(var(--gray-light), 30%);
+		border-radius: 8px;
+	}
+	.head {
+		display: flex;
+		gap: 1em;
+		align-items: baseline;
+		margin-bottom: 0.4em;
+	}
+	time {
+		color: rgb(var(--gray));
+		font-size: 0.8em;
+	}
+	.body {
+		font-size: 0.95em;
+		line-height: 1.6;
+	}
+</style>

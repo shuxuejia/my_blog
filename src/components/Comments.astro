@@ -1,0 +1,52 @@
+---
+/**
+ * giscus 评论：基于 GitHub Discussions，免费、无数据库。
+ *
+ * 启用步骤：
+ *  1. 给博客建一个公开 GitHub 仓库，Settings → General → Features 勾选 Discussions
+ *  2. 安装 giscus app: https://github.com/apps/giscus
+ *  3. 打开 https://giscus.app/zh-CN 填仓库名，页面会生成下面这几个值
+ *  4. 把值填到 src/consts.ts 的 GISCUS 里
+ *
+ * 不填 repo / repoId 时组件不渲染，页面不会报错。
+ */
+import { GISCUS } from '../consts';
+
+const enabled = Boolean(GISCUS.repo && GISCUS.repoId && GISCUS.categoryId);
+---
+
+{
+	enabled && (
+		<section class="comments">
+			<h2>评论</h2>
+			<script
+				src="https://giscus.app/client.js"
+				data-repo={GISCUS.repo}
+				data-repo-id={GISCUS.repoId}
+				data-category={GISCUS.category}
+				data-category-id={GISCUS.categoryId}
+				data-mapping="pathname"
+				data-strict="1"
+				data-reactions-enabled="1"
+				data-emit-metadata="0"
+				data-input-position="top"
+				data-theme="preferred_color_scheme"
+				data-lang="zh-CN"
+				data-loading="lazy"
+				crossorigin="anonymous"
+				async
+			/>
+		</section>
+	)
+}
+
+<style>
+	.comments {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: 3em auto;
+	}
+	h2 {
+		font-size: 1.25em;
+	}
+</style>

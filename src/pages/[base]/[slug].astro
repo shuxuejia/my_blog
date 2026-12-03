@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE, SITE_LANGUAGE, SITE_TITLE } from '../../consts';
+import taxonomy from '../../data/taxonomy.json';
+
+/**
+ * 分类/标签页的 URL 用 data/taxonomy.json 里固定下来的 slug，
+ * 不按名称现算，改名时链接不会跟着变。
+ */
+export async function getStaticPaths() {
+	// 放在函数内：Astro 会在模块顶层调用 getStaticPaths，模块级 const 此时可能还没初始化
+	// 分类和标签必须分开映射：同名时（如分类与标签都叫「感悟人生」）不能互相覆盖
+	const categorySlug = new Map(taxonomy.categories.map((t) => [t.name, t.slug]));
+	const tagSlug = new Map(taxonomy.tags.map((t) => [t.name, t.slug]));
+
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+	const categories = new Map<string, typeof posts>();
+	const tags = new Map<string, typeof posts>();
+
+	for (const post of posts) {
+		for (const c of post.data.categories) {
+			if (!categories.has(c)) categories.set(c, []);
+			categories.get(c)!.push(post);
+		}
+		for (const t of post.data.tags) {
+			if (!tags.has(t)) tags.set(t, []);
+			tags.get(t)!.push(post);
+		}
+	}
+
+	return [
+		...[...categories.entries()].map(([name, list]) => ({
+			params: { base: SITE.categoryBase || 'category', slug: categorySlug.get(name) ?? name },
+			props: { title: `分类：${name}`, posts: list },
+		})),
+		...[...tags.entries()].map(([name, list]) => ({
+			params: { base: SITE.tagBase || 'tag', slug: tagSlug.get(name) ?? name },
+			props: { title: `标签：${name}`, posts: list },
+		})),
+	];
+}
+
+const { title, posts } = Astro.props;
+const sorted = [...posts].sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<!doctype html>
+<html lang={SITE_LANGUAGE}>
+	<head>
+		<BaseHead title={`${title} · ${SITE_TITLE}`} description={title} />
+		<style>
+			ul {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			li {
+				padding: 0.5em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			li a {
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			li a:hover {
+				color: rgb(var(--accent));
+			}
+			.date {
+				color: rgb(var(--gray));
+				font-size: 0.85em;
+				margin-left: 1em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>{title}</h1>
+			<p style="color: rgb(var(--gray))">共 {sorted.length} 篇</p>
+			<ul>
+				{sorted.map((post: any) => (
+					<li>
+						<a href={`/${post.data.slug}/`}>{post.data.title}</a>
+						<span class="date">{post.data.date.toISOString().slice(0, 10)}</span>
+					</li>
+				))}
+			</ul>
+			<p><a href="/categories/">返回全部分类与标签</a></p>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,23 @@
+---
+import { SITE_LANGUAGE } from '../consts';
+
+interface Props {
+	date: Date;
+	/** 覆盖默认格式，比如 'year-month-day' */
+	format?: 'full' | 'short' | 'iso';
+}
+
+const { date, format = 'full' } = Astro.props;
+
+const locale = SITE_LANGUAGE || 'zh-CN';
+const text =
+	format === 'iso'
+		? date.toISOString().slice(0, 10)
+		: date.toLocaleDateString(locale, {
+				year: 'numeric',
+				month: format === 'short' ? '2-digit' : 'long',
+				day: 'numeric',
+			});
+---
+
+<time datetime={date.toISOString()}>{text}</time>

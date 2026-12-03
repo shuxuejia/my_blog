@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE, SITE_LANGUAGE, SITE_TITLE } from '../consts';
+import taxonomy from '../data/taxonomy.json';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+function count(field: 'categories' | 'tags') {
+	const map = new Map<string, number>();
+	for (const post of posts) for (const v of post.data[field]) map.set(v, (map.get(v) ?? 0) + 1);
+	return [...map.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+const categories = count('categories');
+const tags = count('tags');
+
+// 用 WP 的 term slug，链接才和旧站一致。分类与标签分开，同名不互相覆盖
+const categorySlug = new Map(taxonomy.categories.map((t) => [t.name, t.slug]));
+const tagSlug = new Map(taxonomy.tags.map((t) => [t.name, t.slug]));
+const catBase = SITE.categoryBase || 'category';
+const tagBase = SITE.tagBase || 'tag';
+---
+
+<!doctype html>
+<html lang={SITE_LANGUAGE}>
+	<head>
+		<BaseHead title={`分类 · ${SITE_TITLE}`} description="全部分类" />
+		<style>
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6em;
+				list-style: none;
+				margin: 0 0 2em;
+				padding: 0;
+			}
+			li a {
+				display: inline-block;
+				padding: 0.35em 0.8em;
+				background: rgba(var(--gray-light), 50%);
+				border-radius: 999px;
+				text-decoration: none;
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+			}
+			li a:hover {
+				background: var(--accent);
+				color: #fff;
+			}
+			sup {
+				color: rgb(var(--gray));
+				margin-left: 0.3em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>分类</h1>
+			<ul>
+				{categories.map(([name, n]) => (
+					<li><a href={`/${catBase}/${categorySlug.get(name) ?? name}/`}>{name}<sup>{n}</sup></a></li>
+				))}
+			</ul>
+			<h1>标签</h1>
+			<ul>
+				{tags.map(([name, n]) => (
+					<li><a href={`/${tagBase}/${tagSlug.get(name) ?? name}/`}>#{name}<sup>{n}</sup></a></li>
+				))}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,61 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../layouts/BlogPost.astro';
+import Page from '../layouts/Page.astro';
+
+type Entry =
+	| { kind: 'post'; entry: CollectionEntry<'blog'> }
+	| { kind: 'page'; entry: CollectionEntry<'pages'> };
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	const pages = await getCollection('pages');
+
+	const taken = new Set<string>();
+	const paths: { params: { slug: string }; props: Entry }[] = [];
+
+	// 页面优先：/about 之类手写页面不该被同名文章覆盖
+	for (const entry of pages) {
+		const slug = entry.data.slug || entry.id;
+		if (taken.has(slug)) continue;
+		taken.add(slug);
+		paths.push({ params: { slug }, props: { kind: 'page', entry } });
+	}
+	for (const entry of posts) {
+		const slug = entry.data.slug || entry.id;
+		if (taken.has(slug)) continue;
+		taken.add(slug);
+		paths.push({ params: { slug }, props: { kind: 'post', entry } });
+	}
+
+	return paths;
+}
+
+const { kind, entry } = Astro.props as Entry;
+const { Content } = await render(entry);
+
+const title = entry.data.title;
+const description = entry.data.description ?? '';
+const slug = entry.data.slug || entry.id;
+---
+
+{
+	kind === 'post' ? (
+		<BlogPost
+			title={title}
+			description={description}
+			pubDate={'date' in entry.data ? entry.data.date : undefined}
+			updatedDate={'updated' in entry.data ? entry.data.updated : undefined}
+			tags={'tags' in entry.data ? entry.data.tags : []}
+			categories={'categories' in entry.data ? entry.data.categories : []}
+			commentsKey={slug}
+			hero={'hero' in entry.data ? entry.data.hero : undefined}
+		>
+			<Content />
+		</BlogPost>
+	) : (
+		<Page title={title} description={description}>
+			<Content />
+		</Page>
+	)
+}

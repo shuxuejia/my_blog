@@ -1,0 +1,31 @@
+---
+import { SITE_TITLE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<p>© {year} {SITE_TITLE}</p>
+	<p class="powered">
+		由 <a href="https://astro.build/">Astro</a> 生成 · <a href="/rss.xml">RSS</a>
+	</p>
+</footer>
+<style>
+	footer {
+		margin-top: 4em;
+		padding: 2em 1em 3em;
+		border-top: 1px solid rgb(var(--gray-light));
+		color: rgb(var(--gray));
+		text-align: center;
+		font-size: 0.85em;
+	}
+	p {
+		margin: 0.3em 0;
+	}
+	a {
+		color: rgb(var(--gray));
+	}
+	a:hover {
+		color: var(--accent);
+	}
+</style>

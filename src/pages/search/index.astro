@@ -1,0 +1,155 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_LANGUAGE, SITE_TITLE } from '../../consts';
+---
+
+<!doctype html>
+<html lang={SITE_LANGUAGE}>
+	<head>
+		<BaseHead title={`搜索 · ${SITE_TITLE}`} description="站内搜索" />
+		<style>
+			input {
+				width: 100%;
+				padding: 0.6em 0.8em;
+				font-size: 1em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 6px;
+			}
+			ul {
+				list-style: none;
+				margin: 1.5em 0 0;
+				padding: 0;
+			}
+			li {
+				margin-bottom: 1.2em;
+			}
+			li a {
+				text-decoration: none;
+				font-size: 1.1em;
+			}
+			.desc {
+				margin: 0.2em 0 0;
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+			}
+			.meta {
+				color: rgb(var(--gray));
+				font-size: 0.8em;
+			}
+			#status {
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				margin-top: 0.5em;
+				min-height: 1.5em;
+			}
+			mark {
+				background: rgba(255, 220, 0, 0.35);
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>搜索</h1>
+			<input id="q" type="search" placeholder="输入关键词…" autocomplete="off" autofocus />
+			<p id="status"></p>
+			<ul id="results"></ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	import Fuse from 'fuse.js';
+
+	interface Item {
+		title: string;
+		url: string;
+		description: string;
+		tags: string[];
+		categories: string[];
+		date: string;
+	}
+
+	const input = document.getElementById('q') as HTMLInputElement;
+	const list = document.getElementById('results') as HTMLUListElement;
+	const status = document.getElementById('status') as HTMLParagraphElement;
+
+	const res = await fetch('/search-index.json');
+	const items: Item[] = await res.json();
+
+	const fuse = new Fuse(items, {
+		keys: [
+			{ name: 'title', weight: 3 },
+			{ name: 'tags', weight: 2 },
+			{ name: 'categories', weight: 1.5 },
+			{ name: 'description', weight: 1 },
+		],
+		includeMatches: true,
+		threshold: 0.35,
+		ignoreLocation: true,
+		minMatchCharLength: 2,
+	});
+
+	const escapeHtml = (s: string) =>
+		s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+	/** 用 Fuse 的 match 区间给标题加 <mark> */
+	function highlight(text: string, indices: readonly [number, number][] | undefined) {
+		if (!indices?.length) return escapeHtml(text);
+		const chars = [...text];
+		const marks = new Set<number>();
+		for (const [a, b] of indices) for (let i = a; i <= b; i++) marks.add(i);
+		let out = '';
+		let open = false;
+		for (let i = 0; i < chars.length; i++) {
+			const on = marks.has(i);
+			if (on && !open) {
+				out += '<mark>';
+				open = true;
+			} else if (!on && open) {
+				out += '</mark>';
+				open = false;
+			}
+			out += escapeHtml(chars[i]);
+		}
+		if (open) out += '</mark>';
+		return out;
+	}
+
+	function render(query: string) {
+		if (!query.trim()) {
+			list.innerHTML = '';
+			status.textContent = `共 ${items.length} 篇文章`;
+			return;
+		}
+		const hits = fuse.search(query, { limit: 30 });
+		status.textContent = hits.length ? `找到 ${hits.length} 条` : '没有匹配的文章';
+		list.innerHTML = hits
+			.map(({ item, matches }) => {
+				const titleMatch = matches?.find((m) => m.key === 'title')?.indices as [number, number][] | undefined;
+				return `<li>
+					<a href="${item.url}">${highlight(item.title, titleMatch)}</a>
+					<div class="desc">${escapeHtml(item.description)}</div>
+					<div class="meta">${item.date} · ${escapeHtml([...item.categories, ...item.tags.map((t) => '#' + t)].join(' '))}</div>
+				</li>`;
+			})
+			.join('');
+	}
+
+	const params = new URLSearchParams(location.search);
+	if (params.get('q')) input.value = params.get('q')!;
+	render(input.value);
+
+	let timer: number | undefined;
+	input.addEventListener('input', () => {
+		clearTimeout(timer);
+		timer = window.setTimeout(() => {
+			const q = input.value;
+			history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+			render(q);
+		}, 120);
+	});
+</script>

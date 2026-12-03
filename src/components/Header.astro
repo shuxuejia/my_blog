@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+
+// 导航里的页面从导入结果来，避免指向不存在的 /about/
+const pages = (await getCollection('pages')).sort(
+	(a, b) => (a.data.date?.valueOf() ?? 0) - (b.data.date?.valueOf() ?? 0),
+);
+---
+
+<header>
+	<nav>
+		<a class="brand" href="/">{SITE_TITLE}</a>
+		<div class="internal-links">
+			<HeaderLink href="/">首页</HeaderLink>
+			<HeaderLink href="/blog/">文章</HeaderLink>
+			{pages.map((page) => <HeaderLink href={`/${page.data.slug}/`}>{page.data.title}</HeaderLink>)}
+			<HeaderLink href="/categories/">分类</HeaderLink>
+			<HeaderLink href="/search/">搜索</HeaderLink>
+			<HeaderLink href="/rss.xml">RSS</HeaderLink>
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		margin: 0;
+		background: white;
+		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0 1.5em;
+		padding: 0 1em;
+		max-width: 1000px;
+		margin: 0 auto;
+	}
+	.brand {
+		font-weight: 700;
+		font-size: 1.05em;
+		color: rgb(var(--black));
+		text-decoration: none;
+		padding: 0.8em 0;
+	}
+	.internal-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	/* HeaderLink 是子组件，scoped 样式打不进去 */
+	.internal-links :global(a) {
+		display: inline-block;
+		padding: 0.7em 0.55em;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+		border-bottom: 3px solid transparent;
+		font-size: 0.95em;
+	}
+	.internal-links :global(a:hover) {
+		color: var(--accent);
+	}
+	.internal-links :global(a.active) {
+		color: var(--accent);
+		border-bottom-color: var(--accent);
+	}
+	@media (max-width: 600px) {
+		nav {
+			justify-content: center;
+		}
+		.internal-links :global(a) {
+			padding: 0.5em 0.4em;
+			font-size: 0.9em;
+		}
+	}
+</style>

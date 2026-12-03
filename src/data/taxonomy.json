@@ -1,0 +1,130 @@
+{
+	"categories": [
+		{
+			"name": "感悟人生",
+			"slug": "uncategorized"
+		},
+		{
+			"name": "技术学习",
+			"slug": "技术学习"
+		},
+		{
+			"name": "影音娱乐",
+			"slug": "影音娱乐"
+		},
+		{
+			"name": "理财投资",
+			"slug": "理财投资"
+		},
+		{
+			"name": "nas",
+			"slug": "nas"
+		},
+		{
+			"name": "社会热点",
+			"slug": "社会热点"
+		},
+		{
+			"name": "读书",
+			"slug": "读书"
+		}
+	],
+	"tags": [
+		{
+			"name": "感悟人生",
+			"slug": "感悟人生"
+		},
+		{
+			"name": "emby",
+			"slug": "emby"
+		},
+		{
+			"name": "影音娱乐",
+			"slug": "影音娱乐"
+		},
+		{
+			"name": "电影",
+			"slug": "电影"
+		},
+		{
+			"name": "观后感",
+			"slug": "观后感"
+		},
+		{
+			"name": "docker",
+			"slug": "docker"
+		},
+		{
+			"name": "电视剧",
+			"slug": "电视剧"
+		},
+		{
+			"name": "意志力",
+			"slug": "意志力"
+		},
+		{
+			"name": "执行力",
+			"slug": "执行力"
+		},
+		{
+			"name": "焦虑",
+			"slug": "焦虑"
+		},
+		{
+			"name": "抑郁",
+			"slug": "抑郁"
+		},
+		{
+			"name": "群晖",
+			"slug": "群晖"
+		},
+		{
+			"name": "nas",
+			"slug": "nas"
+		},
+		{
+			"name": "科学上网",
+			"slug": "科学上网"
+		},
+		{
+			"name": "股票",
+			"slug": "股票"
+		},
+		{
+			"name": "理财投资",
+			"slug": "理财投资"
+		},
+		{
+			"name": "健身",
+			"slug": "健身"
+		},
+		{
+			"name": "markdown",
+			"slug": "markdown"
+		},
+		{
+			"name": "跑步",
+			"slug": "跑步"
+		},
+		{
+			"name": "读书",
+			"slug": "读书"
+		},
+		{
+			"name": "数据技术",
+			"slug": "data-technology"
+		},
+		{
+			"name": "工作",
+			"slug": "work"
+		},
+		{
+			"name": "行为模型",
+			"slug": "behavioral-model"
+		},
+		{
+			"name": "习惯",
+			"slug": "habit"
+		}
+	]
+}

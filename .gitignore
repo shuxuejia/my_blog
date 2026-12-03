@@ -1,0 +1,21 @@
+# 构建输出
+dist/
+# 自动生成的类型
+.astro/
+
+# 依赖
+node_modules/
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 环境变量
+.env
+.env.production
+
+# 编辑器 / 系统文件
+.DS_Store
+.idea/
