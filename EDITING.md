@@ -40,7 +40,7 @@ frontmatter 加 `draft: true`，构建和列表都会跳过它。
 
 ## 二、发布
 
-推送到 GitHub 就行，Cloudflare Pages 会自动拉代码构建：
+推送到 GitHub 就行，GitHub Actions 会调 Cloudflare Pages 的 deploy hook 触发构建：
 
 ```bash
 git add -A && git commit -m "新文章：xxx" && git push
@@ -51,6 +51,9 @@ git add -A && git commit -m "新文章：xxx" && git push
 
 构建命令是 `npm run build && npm run check:links`，站内断链会让构建失败，
 线上保持上一个版本。构建日志在 Cloudflare 后台的部署详情里。
+
+触发链路是 `.github/workflows/deploy.yml` → Pages deploy hook。
+deploy hook 只能“触发一次构建”，不含账号凭据，也不能指定别的提交。
 
 ### 手动回滚
 
