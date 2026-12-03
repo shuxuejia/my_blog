@@ -23,8 +23,6 @@ docker ps | grep qb
 docker search mysql
 ```
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/91818770-eed9-4c4a-bb8b-ddbaa096451a/Untitled.png)
-
 ### 拉取镜像
 
 ```
