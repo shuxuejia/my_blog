@@ -40,46 +40,29 @@ frontmatter 加 `draft: true`，构建和列表都会跳过它。
 
 ## 二、发布
 
-```bash
-npm run deploy              # 构建 + 查断链 + 发布到 Cloudflare Pages
-npm run deploy -- --check   # 只构建和查断链，不发布
-```
-
-站点托管在 **Cloudflare Pages**（项目名 `blog`，域名 `blog.xianzaiweilai.com`）。
-本机不参与线上服务，关机也不影响访问。
-
-### 自动发布
-
-`blog-deploy.timer`（systemd，每 2 分钟）拉 `origin/master`，有新提交就
-`npm ci && npm run build`、查断链，通过后上传到 Pages。所以：
+推送到 GitHub 就行，Cloudflare Pages 会自动拉代码构建：
 
 ```bash
 git add -A && git commit -m "新文章：xxx" && git push
 ```
 
-推完 2 分钟内自动上线。工作区有未提交改动、或本地有未推送的提交时，
-自动任务会跳过并在 journal 里留一条，不会把半成品发出去。
+站点托管在 **Cloudflare Pages**（项目名 `keyan-blog`，域名
+`blog.xianzaiweilai.com`）。本机完全不参与构建和发布，关机也不影响访问。
 
-```bash
-systemctl list-timers blog-deploy.timer   # 下次检查时间
-sudo journalctl -u blog-deploy -n 40      # 最近一次部署日志
-```
+构建命令是 `npm run build && npm run check:links`，站内断链会让构建失败，
+线上保持上一个版本。构建日志在 Cloudflare 后台的部署详情里。
 
 ### 手动回滚
 
 Pages 每次部署都留一个历史版本，在 Cloudflare 后台
-**Workers 和 Pages → blog → 部署** 里选旧版本点 **回滚**。
+**Workers 和 Pages → keyan-blog → 部署** 里选旧版本点 **回滚**。
 
 ### 配置在哪
 
 | 文件 | 作用 |
 |---|---|
 | `public/_redirects` | 旧站入口的 301（Pages 用这个语法） |
-| `scripts/deploy-local.sh` | 构建 + 查断链 + 上传 |
 | `src/data/site.json` 的 `siteUrl` | canonical / RSS / sitemap 的绝对地址 |
-
-部署需要 `CLOUDFLARE_API_TOKEN`（Pages:Edit 权限）和 `CLOUDFLARE_ACCOUNT_ID`。
-本机存在 `~/.cf-blog-token` 与 `/etc/blog-deploy-token`，脚本自动读取。
 
 改域名时三处一起改：`site.json` 的 `siteUrl`、Pages 的自定义域、DNS 记录。
 

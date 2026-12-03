@@ -22,8 +22,6 @@ public/
 scripts/
   new-post.mjs                         新建文章骨架
   check-links.mjs                      扫 dist/ 查站内断链
-  deploy-local.sh                      构建 → 查断链 → 发布到 Pages
-  autodeploy.sh                        轮询 master 自动发布
 ```
 
 ## 常用命令
@@ -35,8 +33,7 @@ scripts/
 | `npm run build` | 构建到 `dist/` |
 | `npm run check:links` | 查站内断链 |
 | `npm run typecheck` | `astro check` |
-| `npm run deploy` | 构建 → 自检 → 发布到线上 |
-| `npm run deploy -- --check` | 只构建和自检，不动线上 |
+| `npx wrangler pages deploy dist --project-name=keyan-blog` | 不想等推送时，手动发布 |
 
 ## 写文章
 
@@ -50,15 +47,17 @@ frontmatter 加 `draft: true` 即不发布。
 
 ## 发布
 
-托管在 **Cloudflare Pages**，项目名 `blog`，域名 `blog.xianzaiweilai.com`。
-本机不参与线上服务，关机不影响访问。
+托管在 **Cloudflare Pages**，项目名 `keyan-blog`，域名 `blog.xianzaiweilai.com`。
+本机完全不参与构建和发布，关机不影响访问。
 
 ```bash
-npm run deploy      # 构建 + 查断链 + 上传；或 git push，2 分钟内由 timer 自动发布
+git add -A && git commit -m "新文章：xxx" && git push
 ```
 
-`blog-deploy.timer` 每 2 分钟拉一次 `origin/master`，构建通过才上传。
-回滚在 Cloudflare 后台 **Workers 和 Pages → blog → 部署** 里选旧版本。
+推送后 Cloudflare 自动拉代码构建，通常一两分钟上线。构建命令是
+`npm run build && npm run check:links`，**站内断链会让构建失败、不会上线**。
+
+回滚在 Cloudflare 后台 **Workers 和 Pages → keyan-blog → 部署** 里选旧版本。
 
 `public/_redirects` 是旧站入口的 301 表（Pages 语法）。改域名要同时改
 `src/data/site.json` 的 `siteUrl`、Pages 自定义域和 DNS。

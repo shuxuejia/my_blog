@@ -12,8 +12,7 @@
 		"check:links": "node scripts/check-links.mjs",
 		"astro": "astro",
 		"typecheck": "astro check",
-		"new": "node scripts/new-post.mjs",
-		"deploy": "bash scripts/deploy-local.sh"
+		"new": "node scripts/new-post.mjs"
 	},
 	"dependencies": {
 		"@astrojs/rss": "^4.0.12",
