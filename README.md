@@ -22,10 +22,8 @@ public/
 scripts/
   new-post.mjs                         新建文章骨架
   check-links.mjs                      扫 dist/ 查站内断链
-  publish.sh                           原子发布到 nginx
-  deploy-local.sh                      构建 → 自检 → 发布
+  deploy-local.sh                      构建 → 查断链 → 发布到 Pages
   autodeploy.sh                        轮询 master 自动发布
-deploy/nginx-blog.conf                 服务器站点配置
 ```
 
 ## 常用命令
@@ -52,22 +50,18 @@ frontmatter 加 `draft: true` 即不发布。
 
 ## 发布
 
-线上跑在本机的 nginx（`/var/www/blog/current`），`cloudflared` 隧道把
-`blog.xianzaiweilai.com` 转发到 `127.0.0.1:8080`，Cloudflare 终止 TLS 并做 CDN。
+托管在 **Cloudflare Pages**，项目名 `blog`，域名 `blog.xianzaiweilai.com`。
+本机不参与线上服务，关机不影响访问。
 
 ```bash
-npm run deploy      # 或 git push，2 分钟内由 blog-deploy.timer 自动发布
+npm run deploy      # 构建 + 查断链 + 上传；或 git push，2 分钟内由 timer 自动发布
 ```
 
-`scripts/publish.sh` 写 `releases/<时间戳>/` 并原子切换 `current`，保留 3 个版本：
+`blog-deploy.timer` 每 2 分钟拉一次 `origin/master`，构建通过才上传。
+回滚在 Cloudflare 后台 **Workers 和 Pages → blog → 部署** 里选旧版本。
 
-```bash
-ls /var/www/blog/releases
-sudo ln -sfn /var/www/blog/releases/<旧时间戳> /var/www/blog/current   # 回滚
-```
-
-`deploy/nginx-blog.conf` 是站点配置（含旧站入口的 301），改完拷到
-`/etc/nginx/sites-available/blog.conf` 再 `sudo systemctl reload nginx`。
+`public/_redirects` 是旧站入口的 301 表（Pages 语法）。改域名要同时改
+`src/data/site.json` 的 `siteUrl`、Pages 自定义域和 DNS。
 
 ## 域名
 

@@ -1,0 +1,21 @@
+# Cloudflare Pages 重定向表。构建时被复制到 dist/_redirects。
+# 旧站入口 301 到新地址，保住外部链接和搜索引擎收录。
+
+# 订阅
+/feed/            /rss.xml          301
+/feed/rss/        /rss.xml          301
+/comments/feed/   /rss.xml          301
+
+# 后台
+/wp-login.php     /                 301
+/wp-admin/*       /                 301
+
+# sitemap
+/sitemap.xml         /sitemap-index.xml  301
+/sitemap_index.xml   /sitemap-index.xml  301
+/wp-sitemap.xml      /sitemap-index.xml  301
+
+# 归档与作者页
+/page/*           /blog/            301
+/author/keyan/*   /blog/            301
+/author/keyan/    /blog/            301
