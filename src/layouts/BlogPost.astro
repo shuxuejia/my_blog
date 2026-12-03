@@ -32,7 +32,7 @@ const { title, description = '', pubDate, updatedDate, tags = [], categories = [
 				margin: 0;
 			}
 			.prose {
-				width: 720px;
+				width: var(--content-width);
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
@@ -51,11 +51,11 @@ const { title, description = '', pubDate, updatedDate, tags = [], categories = [
 				margin-bottom: 1em;
 				padding: 1em 0;
 				text-align: center;
-				line-height: 1;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
-				font-size: 2.441em;
+				font-size: 2.1em;
+				line-height: 1.25;
 			}
 			.meta {
 				margin-bottom: 0.5em;

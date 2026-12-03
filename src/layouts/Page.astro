@@ -27,7 +27,7 @@ const { title, description = '' } = Astro.props;
 
 <style>
 	.prose {
-		width: 720px;
+		width: var(--content-width);
 		max-width: calc(100% - 2em);
 		margin: auto;
 		padding: 3em 1em;
